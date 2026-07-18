@@ -11,35 +11,24 @@ export default function TechPerformancePipeline() {
           Performance Metrics
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* YOLOv8 */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* YOLOv8n */}
           <div className="border border-border rounded-lg p-4">
-            <h3 className="font-semibold text-foreground mb-3">YOLOv8 Model</h3>
-            <p className="text-xs text-muted-foreground mb-3">Test set (1,085 images)</p>
+            <h3 className="font-semibold text-foreground mb-3">YOLOv8n Model</h3>
+            <p className="text-xs text-muted-foreground mb-3">Evaluation on held-out test split</p>
             <div className="space-y-2 text-sm text-muted-foreground">
-              {[["mAP@0.5", "92.3%"], ["mAP@0.5:0.95", "84.7%"], ["Precision", "91.8%"], ["Recall", "89.6%"], ["F1-Score", "90.7%"], ["Inference", "48ms"]].map(([k, v]) => (
+              {[["mAP@0.5", "91.2%"], ["mAP@0.5:0.95", "84.7%"], ["Precision", "93.4%"], ["Recall", "89.1%"], ["F1-Score", "91.2%"]].map(([k, v]) => (
                 <div key={k} className="flex justify-between"><span>{k}</span><span className="font-mono font-semibold text-primary">{v}</span></div>
               ))}
             </div>
           </div>
 
-          {/* Random Forest */}
-          <div className="border border-border rounded-lg p-4">
-            <h3 className="font-semibold text-foreground mb-3">Random Forest</h3>
-            <p className="text-xs text-muted-foreground mb-3">Test set (1,085 images)</p>
-            <div className="space-y-2 text-sm text-muted-foreground">
-              {[["Accuracy", "89.7%"], ["Precision", "88.4%"], ["Recall", "87.9%"], ["F1-Score", "88.1%"], ["Inference", "23ms"]].map(([k, v]) => (
-                <div key={k} className="flex justify-between"><span>{k}</span><span className="font-mono font-semibold text-primary">{v}</span></div>
-              ))}
-            </div>
-          </div>
-
-          {/* Ensemble */}
+          {/* Runtime AI */}
           <div className="border border-primary/30 bg-primary/5 rounded-lg p-4">
-            <h3 className="font-semibold text-foreground mb-3">Ensemble (Combined)</h3>
-            <p className="text-xs text-muted-foreground mb-3">Weighted voting results</p>
+            <h3 className="font-semibold text-foreground mb-3">Runtime AI Service</h3>
+            <p className="text-xs text-muted-foreground mb-3">Gemini 2.5 Flash vision analysis</p>
             <div className="space-y-2 text-sm text-muted-foreground">
-              {[["Accuracy", "94.1%"], ["Precision", "93.7%"], ["Recall", "92.8%"], ["F1-Score", "93.2%"], ["Total Time", "~100ms"]].map(([k, v]) => (
+              {[["Validation", "Relevance check before analysis"], ["Languages", "6 supported locales"], ["Recommendation Types", "Cultural / Chemical / Biological"], ["Response Format", "Structured JSON via tool calling"]].map(([k, v]) => (
                 <div key={k} className="flex justify-between"><span>{k}</span><span className="font-mono font-semibold text-primary">{v}</span></div>
               ))}
             </div>
@@ -53,15 +42,15 @@ export default function TechPerformancePipeline() {
           <Target className="w-6 h-6 mr-2 text-primary" />
           Detection Pipeline
         </h2>
-        <p className="text-muted-foreground mb-4">End-to-end detection workflow from image upload to actionable recommendations:</p>
+        <p className="text-muted-foreground mb-4">End-to-end workflow from image upload to actionable recommendations:</p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
             { step: "1", title: "Image Upload", desc: "User captures or uploads a peanut plant image via the web interface (drag-and-drop or file selection)." },
-            { step: "2", title: "Validation & Preprocessing", desc: "Format validation (JPEG/PNG), size check (min 640×640), dual resizing (640×640 for YOLO, 224×224 for RF), normalization to [0,1], letterboxing." },
-            { step: "3", title: "Parallel Model Inference", desc: "YOLO path: object detection with bounding boxes. RF path: 52-feature extraction and classification. Both run concurrently." },
-            { step: "4", title: "Ensemble Voting", desc: "Weighted combination (60% YOLO + 40% RF), confidence calculation via weighted average, class selected by highest combined score." },
-            { step: "5", title: "Treatment Retrieval", desc: "Database query against JSON file with 60 disease entries, comprehensive treatment data extraction and formatting." },
-            { step: "6", title: "Result Display", desc: "Disease name (common + scientific), confidence score, bounding box overlay, severity level, and detailed treatment recommendations." },
+            { step: "2", title: "Preprocessing", desc: "Image is converted to a base64 data URL and sent to the backend edge function with the selected language and detection mode." },
+            { step: "3", title: "Relevance Validation", desc: "Gemini 2.5 Flash first checks whether the image contains peanut plant parts, pests on peanuts, or damage to peanuts." },
+            { step: "4", title: "Pest / Disease Analysis", desc: "The vision model identifies the issue and returns a structured result with severity, confidence, and scientific name." },
+            { step: "5", title: "Recommendation Generation", desc: "Cultural, chemical, and biological control recommendations are produced in the user's selected language." },
+            { step: "6", title: "Result Display", desc: "The frontend renders the diagnosis, confidence score, severity badge, and detailed treatment guidance." },
           ].map((s) => (
             <div key={s.step} className="bg-muted/50 rounded-lg p-4">
               <div className="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold mb-2">{s.step}</div>
@@ -81,15 +70,15 @@ export default function TechPerformancePipeline() {
         <div className="grid md:grid-cols-3 gap-4">
           <div className="border border-border rounded-lg p-4">
             <h3 className="font-semibold text-foreground mb-2">Pest Detection Mode</h3>
-            <p className="text-sm text-muted-foreground">Specialized entomological analysis focusing on identifying visible pests like aphids, thrips, caterpillars, borers, and other insects affecting peanut plants across leaves, stems, pods, and roots.</p>
+            <p className="text-sm text-muted-foreground">Specialized entomological analysis focusing on identifying visible insects such as aphids, thrips, and tobacco caterpillars affecting peanut plants.</p>
           </div>
           <div className="border border-border rounded-lg p-4">
             <h3 className="font-semibold text-foreground mb-2">Disease Detection Mode</h3>
-            <p className="text-sm text-muted-foreground">Plant pathology analysis identifying disease symptoms including leaf spots, rust, rot, wilt, blight, and other pathogenic infections caused by fungi, bacteria, viruses, and nematodes.</p>
+            <p className="text-sm text-muted-foreground">Plant pathology analysis identifying disease symptoms including early leaf spot, late leaf spot, rust, and collar rot on peanut plant parts.</p>
           </div>
           <div className="border border-border rounded-lg p-4">
             <h3 className="font-semibold text-foreground mb-2">Comprehensive Analysis Mode</h3>
-            <p className="text-sm text-muted-foreground">Full-spectrum analysis combining pest detection and disease assessment for complete crop health evaluation, providing holistic understanding of plant condition and multiple treatment pathways.</p>
+            <p className="text-sm text-muted-foreground">Full-spectrum analysis combining pest detection and disease assessment for complete crop health evaluation and multi-pathway treatment advice.</p>
           </div>
         </div>
       </Card>
