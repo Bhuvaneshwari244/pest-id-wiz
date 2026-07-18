@@ -11,8 +11,9 @@ export default function TechOutputRequirements() {
       <div className="grid md:grid-cols-2 gap-3 text-sm text-muted-foreground">
         {[
           "Mobile Application — Native iOS and Android apps",
-          "Multi-Language Support — Interface in regional languages",
-          "Weather Integration — Correlate disease risk with weather data",
+          "Additional Regional Languages — Expand beyond the current six locales",
+          "On-Device Model Deployment — Export the trained YOLOv8n model for offline inference",
+          "Weather Integration — Correlate disease risk with local weather data",
           "GPS Tracking — Map disease hotspots geographically",
           "Expert Consultation — Connect farmers with agricultural experts",
           "Yield Prediction — Estimate crop yield based on health status",

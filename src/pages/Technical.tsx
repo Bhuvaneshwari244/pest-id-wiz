@@ -47,7 +47,7 @@ export default function Technical() {
           </Link>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">Technical Details</h1>
           <p className="text-muted-foreground text-lg">
-            Complete technical documentation of the Peanut Disease Detection System using ensemble machine learning approach.
+            Complete technical documentation of the PeanutGuard detection system, covering the live AI vision service and the YOLOv8n research training pipeline.
           </p>
         </motion.div>
       </div>
