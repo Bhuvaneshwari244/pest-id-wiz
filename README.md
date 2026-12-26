@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white" />
   <img src="https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4285F4?logo=google&logoColor=white" />
 </p>
-
+ 
 <p align="center">
   **Project Domain:** Artificial Intelligence | Machine Learning | Deep Learning | Smart Agriculture<br/>
   **Programming Languages:** Python, TypeScript, JavaScript, SQL<br/>
